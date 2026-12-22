@@ -1,0 +1,16 @@
+<header class="site-header">
+  {# On the home page the sign banner already shows the club name, so the name is left out of the bar #}
+  <div class="wrap header-inner{% if page.url == '/' %} no-title{% endif %}">
+    {% if page.url != '/' %}<a class="site-title" href="/">{{ club.name }}</a>{% endif %}
+    <nav aria-label="Main">
+      <ul class="nav">
+        {% for item in club.nav %}
+          {% if not item.flag or club[item.flag] %}
+          {% set current = (page.url == item.url) or (item.url != "/" and page.url.startsWith(item.url)) %}
+          <li><a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

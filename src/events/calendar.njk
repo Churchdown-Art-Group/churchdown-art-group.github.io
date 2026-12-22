@@ -1,0 +1,19 @@
+---
+permalink: /events/calendar.ics
+eleventyExcludeFromCollections: true
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//{{ club.name }}//Website//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:{{ club.name | icsText | safe }}
+{% for e in collections.upcomingEvents %}BEGIN:VEVENT
+UID:{{ e.fileSlug }}@churchdown-evening-art-club
+DTSTAMP:{{ "" | icsNow }}
+DTSTART;VALUE=DATE:{{ e | icsStart }}
+DTEND;VALUE=DATE:{{ e | icsEnd }}
+SUMMARY:{{ e.data.title | icsText | safe }}
+{% if e.data.location %}LOCATION:{{ e.data.location | icsText | safe }}
+{% endif %}{% if e.data.description %}DESCRIPTION:{{ e.data.description | icsText | safe }}
+{% endif %}END:VEVENT
+{% endfor %}END:VCALENDAR

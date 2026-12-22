@@ -1,0 +1,68 @@
+---
+layout: layouts/base.njk
+---
+{% set pieces = works[page.fileSlug] %}
+{% set artistName = name %}
+<link rel="stylesheet" href="/vendor/glightbox.min.css">
+
+<article>
+  <p class="meta"><a href="/artists/">← All artists</a></p>
+  <h1>{{ name }}</h1>
+  {# Optional contact details from the artist's profile file (website:, email:) #}
+  {% set siteUrl = website | webUrl %}
+  {% set mail = email | emailParts %}
+  {% set showLinks = club.showArtistContacts and (siteUrl or mail) %}
+
+  {# Biography on the left; the artist's own details (if any) to its right, stacking below on phones #}
+  <div class="artist-intro{% if showLinks %} has-links{% endif %}">
+    <div class="prose">{{ content | safe }}</div>
+    {% if showLinks %}
+    <ul class="artist-links" aria-label="{{ name }}'s own contact details">
+      {% if siteUrl %}
+      <li><span class="label">Website</span><a href="{{ siteUrl }}" rel="noopener noreferrer">{{ website | webLabel }}</a></li>
+      {% endif %}
+      {% if mail %}
+      <li><span class="label">Email</span><span class="obf-email" data-u="{{ mail.user }}" data-d="{{ mail.domain }}">{{ mail.user }} [at] {{ mail.domain }}</span></li>
+      {% endif %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <h2>Gallery</h2>
+  {% if pieces and pieces.length %}
+    <div class="gallery">
+      {% for w in pieces %}
+        <figure>
+          <a class="glightbox" href="{{ w.large }}" data-gallery="{{ page.fileSlug }}"
+             data-title="{{ w.title }}"
+             data-description="{{ [w.medium, w.size, w.price, w.status] | select | join(' · ') }}">
+            <img src="{{ w.thumb }}" width="{{ w.thumbWidth }}" height="{{ w.thumbHeight }}"
+                 alt="{{ w.alt }}" loading="lazy">
+          </a>
+          <figcaption>
+            <strong>{{ w.title }}</strong>
+            {% set details = [w.medium, w.size, w.price, w.status] | select | join(' · ') %}
+            {% if details %}<br><span>{{ details }}</span>{% endif %}
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No pictures have been added yet.</p>
+  {% endif %}
+
+  {% include "partials/enquiry-form.njk" %}
+</article>
+
+<script src="/vendor/glightbox.min.js"></script>
+<script>
+  // Turn "name [at] domain" into a working mailto link.
+  document.querySelectorAll(".obf-email").forEach(function (el) {
+    var addr = el.dataset.u + "@" + el.dataset.d;
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    el.replaceWith(a);
+  });
+</script>
+<script>GLightbox({ selector: ".glightbox", touchNavigation: true, loop: true });</script>

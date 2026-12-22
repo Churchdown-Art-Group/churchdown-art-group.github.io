@@ -1,0 +1,126 @@
+---
+layout: layouts/base.njk
+---
+{# The club's own sign photo acts as the page title; the h1 below stays for screen readers and search engines #}
+<figure class="sign-banner">
+  <img src="/churchdown_arg_sign.jpg" width="1341" height="256" fetchpriority="high"
+       alt="The club's wooden sign: “Churchdown Art Group”, with a painted palette and brush">
+</figure>
+
+{% set heroPick = featured[0] %}
+<section class="hero{% if heroPick %} hero-grid{% endif %}">
+  <div>
+    <h1 class="sr-only">{{ club.name }}</h1>
+    <p class="lead">An informal local art group. Come along on a Wednesday evening to paint, draw and share ideas with other local artists.</p>
+  </div>
+  {# PICTURE SPOT 1: one large picture, chosen at random from images-source/featured/ #}
+  {% if heroPick %}
+  <figure class="hero-art" id="hero-art">
+    <a href="{% if heroPick.artist %}/artists/{{ heroPick.artist }}/{% else %}/artists/{% endif %}">
+      <img src="{{ heroPick.large }}" alt="{{ heroPick.alt }}">
+    </a>
+    <figcaption>{{ heroPick.title }}{% if heroPick.artist %} · {{ heroPick.artist | artistName }}{% endif %}</figcaption>
+  </figure>
+  {% endif %}
+</section>
+
+<section class="facts" aria-label="Club details">
+  <div class="fact">
+    <h3>When</h3>
+    <p>{{ club.meetings.day }}s<br>{{ club.meetings.start }} – {{ club.meetings.end }}</p>
+  </div>
+  <div class="fact">
+    <h3>Where</h3>
+    <p>
+      <strong>{{ club.meetings.venue }}</strong><br>
+      {{ club.meetings.room }}<br>
+      {% for line in club.meetings.address %}{% if not loop.first %}{{ line }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}<br>
+      <a href="{{ club.meetings.mapUrl }}">View on map</a>
+    </p>
+  </div>
+  <div class="fact">
+    <h3>Membership</h3>
+    <p>{{ club.membership.fee }} a {{ club.membership.period }}<br><a href="/membership/">How to join</a></p>
+  </div>
+  <div class="fact">
+    <h3>Contact</h3>
+    <p><a href="mailto:{{ club.email }}">{{ club.email }}</a></p>
+  </div>
+</section>
+
+<div class="prose about">
+  <h2>About the group</h2>
+  <p>{{ club.name }} is a small, informal group that has now been running for 60 years. We hold an annual exhibition as well as other events through the year.</p>
+  {% if club.showArtists %}<p>Browse the <a href="/artists/">artists</a> section to see members' work. If you would like to commission a piece, you can send a message through the artist's page.</p>{% endif %}
+</div>
+
+{# PICTURE SPOT 2: a row of pictures, a random six from images-source/featured/ #}
+{% if featured.length %}
+<section aria-labelledby="showcase-heading">
+  <h2 id="showcase-heading">... example art from our members</h2>
+  <ul class="showcase" id="showcase">
+    {% for f in featured %}
+    <li class="pick">
+      <a href="{% if f.artist %}/artists/{{ f.artist }}/{% else %}/artists/{% endif %}">
+        <img src="{{ f.thumb }}" width="{{ f.thumbWidth }}" height="{{ f.thumbHeight }}" alt="{{ f.alt }}" loading="lazy">
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a href="/artists/">Meet the artists →</a></p>
+</section>
+
+<script type="application/json" id="featured-data">{{ featured | featuredJson | safe }}</script>
+<script>
+  (function () {
+    try {
+      // Shuffle the row (CSS shows the first six) and pick a random hero picture.
+      var list = document.getElementById("showcase");
+      if (list) {
+        var items = Array.prototype.slice.call(list.children);
+        for (var i = items.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = items[i]; items[i] = items[j]; items[j] = t;
+        }
+        items.forEach(function (li) { list.appendChild(li); });
+      }
+      var hero = document.getElementById("hero-art");
+      var data = JSON.parse(document.getElementById("featured-data").textContent);
+      if (hero && data.length) {
+        var p = data[Math.floor(Math.random() * data.length)];
+        hero.querySelector("img").src = p.large;
+        hero.querySelector("img").alt = p.alt;
+        hero.querySelector("a").href = p.url;
+        hero.querySelector("figcaption").textContent = p.title + (p.artistName ? " · " + p.artistName : "");
+      }
+    } catch (e) { /* the page still works with the build-time picks */ }
+  })();
+</script>
+{% endif %}
+
+{% set nextEvents = collections.upcomingEvents | head(2) %}
+{% if nextEvents.length %}
+<h2>Coming up</h2>
+{% for event in nextEvents %}
+  <div class="event{% if event.data.type == 'exhibition' %} is-exhibition{% endif %}">
+    <h3>{% if event | hasDetails %}<a href="{{ event | eventUrl }}">{{ event.data.title }}</a>{% else %}{{ event.data.title }}{% endif %}{% if event.data.type == 'exhibition' %}<span class="badge">Exhibition</span>{% endif %}</h3>
+    <p class="meta">{{ event | dateRange }}{% if event.data.time %} · {{ event.data.time }}{% endif %}{% if event.data.location %} · {{ event.data.location }}{% endif %}</p>
+  </div>
+{% endfor %}
+<p><a href="/events/">See the full calendar →</a></p>
+{% endif %}
+
+{% set latest = collections.blog | head(3) %}
+{% if latest.length %}
+<h2>Latest news</h2>
+<ul class="cards">
+  {% for post in latest %}
+  <li class="card"><div class="card-body">
+    <p class="meta">{{ post.date | displayDate }}</p>
+    <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+    {% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
+  </div></li>
+  {% endfor %}
+</ul>
+<p><a href="/blog/">All news →</a></p>
+{% endif %}

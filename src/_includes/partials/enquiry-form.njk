@@ -1,0 +1,35 @@
+<section class="enquiry" id="commission-enquiry">
+  <h2>Commission enquiry</h2>
+  <p>Interested in commissioning {{ artistName }}, or buying a piece? Send a message and the club will pass it on.</p>
+
+  <form action="{{ club.form.action }}" method="POST">
+    <input type="hidden" name="access_key" value="{{ club.form.accessKey }}">
+    <input type="hidden" name="subject" value="Commission enquiry for {{ artistName }}">
+    <input type="hidden" name="from_name" value="{{ club.name }} website">
+    <input type="hidden" name="artist" value="{{ artistName }}">
+    <input type="hidden" name="redirect" value="{{ site.url }}{{ '/enquiry-sent/' | url }}">
+    {# Honeypot: real visitors never see or tick this; bots often do #}
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label>Your name
+      <input type="text" name="name" required autocomplete="name">
+    </label>
+    <label>Your email address
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <label>Your message
+      <textarea name="message" rows="6" required placeholder="What would you like painted? Size, subject, timescale…"></textarea>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="consent" value="yes" required>
+      <span>I agree that my name, email and message can be passed to {{ artistName }} so they can reply (<a href="/privacy/">privacy</a>).</span>
+    </label>
+
+    {% if club.form.captcha %}
+      <div class="h-captcha" data-captcha="true"></div>
+      <script src="https://web3forms.com/client/script.js" async defer></script>
+    {% endif %}
+
+    <button type="submit" class="button">Send enquiry</button>
+  </form>
+</section>

@@ -1,0 +1,28 @@
+---
+# One page per event that has text below its top (--- ---) section.
+layout: layouts/base.njk
+pagination:
+  data: collections.eventPages
+  size: 1
+  alias: event
+permalink: "/events/{{ event.fileSlug }}/"
+eleventyComputed:
+  title: "{{ event.data.title }}"
+  description: "{{ event.data.description }}"
+eleventyExcludeFromCollections: true
+---
+<article class="prose">
+  <p class="meta"><a href="/events/">← Calendar</a></p>
+  <h1>{{ event.data.title }}{% if event.data.type == 'exhibition' %}<span class="badge">Exhibition</span>{% endif %}</h1>
+
+  <dl class="event-facts">
+    <div><dt>When</dt><dd>{{ event | dateRange }}{% if event.data.time %}, {{ event.data.time }}{% endif %}</dd></div>
+    {% if event.data.location %}<div><dt>Where</dt><dd>{{ event.data.location }}</dd></div>{% endif %}
+  </dl>
+
+  {% if event.data.description %}<p class="lead">{{ event.data.description }}</p>{% endif %}
+
+  {{ event.templateContent | safe }}
+
+  <p class="meta"><a href="/events/">← Back to the calendar</a></p>
+</article>

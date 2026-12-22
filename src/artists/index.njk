@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Artists
+permalink: /artists/
+---
+<h1>Artists</h1>
+<p class="meta">Members of {{ club.name }}. Select an artist to see their pictures and to ask about a commission.</p>
+
+{% if collections.artists.length %}
+<ul class="cards artist-cards">
+  {% for artist in collections.artists %}
+  {% set shown = works[artist.fileSlug] | head(4) %}
+  <li class="card">
+    {# Mini-collage of up to four of the artist's pictures, always the same square size #}
+    {% if shown.length %}
+      <a class="collage collage-{{ shown.length }}" href="{{ artist.url }}" tabindex="-1" aria-hidden="true">
+        {% for w in shown %}<img src="{{ w.thumb }}" alt="" loading="lazy">{% endfor %}
+      </a>
+    {% endif %}
+    <div class="card-body">
+      <h2><a href="{{ artist.url }}">{{ artist.data.name }}</a></h2>
+      {% if artist.data.blurb %}<p>{{ artist.data.blurb }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No artists have been added yet.</p>
+{% endif %}

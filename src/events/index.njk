@@ -1,0 +1,43 @@
+---
+layout: layouts/base.njk
+title: Calendar
+permalink: /events/
+---
+<h1>Calendar</h1>
+<p>We meet every <strong>{{ club.meetings.day }}, {{ club.meetings.start }}–{{ club.meetings.end }}</strong> at {{ club.meetings.venue }}. Our special events are listed below, with those from the last two months underneath.</p>
+<p class="meta"><a href="/events/calendar.ics">Add these events to your own calendar (.ics)</a></p>
+
+{% set groups = collections.upcomingEvents | monthGroups %}
+{% if groups.length %}
+  {% for group in groups %}
+  <section class="month">
+    <h2>{{ group.label }}</h2>
+    {% for event in group.events %}
+    <div class="event{% if event.data.type == 'exhibition' %} is-exhibition{% endif %}">
+      <h3>{% if event | hasDetails %}<a href="{{ event | eventUrl }}">{{ event.data.title }}</a>{% else %}{{ event.data.title }}{% endif %}{% if event.data.type == 'exhibition' %}<span class="badge">Exhibition</span>{% endif %}</h3>
+      <p class="meta">{{ event | dateRange }}{% if event.data.time %} · {{ event.data.time }}{% endif %}{% if event.data.location %} · {{ event.data.location }}{% endif %}</p>
+      {% if event.data.description %}<p>{{ event.data.description }}</p>{% endif %}
+      {% if event | hasDetails %}<p class="more"><a href="{{ event | eventUrl }}">More details →</a></p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+{% else %}
+  <p>No upcoming events are listed at the moment.</p>
+{% endif %}
+
+{# Rolling view: events that finished in the last two months stay visible below #}
+{% if collections.recentEvents.length %}
+<section>
+  <h2 class="recent-heading">Recent events</h2>
+  <p class="meta">From the last two months.</p>
+  {% for event in collections.recentEvents %}
+  <div class="event is-past{% if event.data.type == 'exhibition' %} is-exhibition{% endif %}">
+    <h3>{% if event | hasDetails %}<a href="{{ event | eventUrl }}">{{ event.data.title }}</a>{% else %}{{ event.data.title }}{% endif %}{% if event.data.type == 'exhibition' %}<span class="badge">Exhibition</span>{% endif %}</h3>
+    <p class="meta">{{ event | dateRange }}{% if event.data.time %} · {{ event.data.time }}{% endif %}{% if event.data.location %} · {{ event.data.location }}{% endif %}</p>
+    {% if event.data.description %}<p>{{ event.data.description }}</p>{% endif %}
+    {% if event | hasDetails %}<p class="more"><a href="{{ event | eventUrl }}">More details →</a></p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

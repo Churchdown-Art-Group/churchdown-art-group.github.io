@@ -1,0 +1,8 @@
+# Full-size, unwatermarked originals. Keep them here (or elsewhere) but NEVER commit them.
+# Create the folder yourself; git ignores everything in it.
+originals/
+
+node_modules/
+_site/
+.DS_Store
+

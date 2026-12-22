@@ -1,0 +1,37 @@
+{
+  "name": "Churchdown Art Group",
+  "tagline": "A local art group meeting every Wednesday at Churchdown Community Centre.",
+  "email": "Churchdowneveningartgroup@outlook.com",
+  "meetings": {
+    "day": "Wednesday",
+    "start": "19:15",
+    "end": "21:45",
+    "venue": "Churchdown Community Centre",
+    "room": "Green Room",
+    "address": [
+      "Churchdown Community Association",
+      "Parton Road",
+      "Churchdown",
+      "GL3 2JH"
+    ],
+    "mapUrl": "https://www.openstreetmap.org/search?query=GL3%202JH"
+  },
+  "membership": {
+    "fee": "£50",
+    "period": "year"
+  },
+  "showArtists": true,
+  "showArtistContacts": false,
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Membership", "url": "/membership/" },
+    { "label": "Blog", "url": "/blog/" },
+    { "label": "Artists", "url": "/artists/", "flag": "showArtists" },
+    { "label": "Calendar", "url": "/events/" }
+  ],
+  "form": {
+    "action": "https://api.web3forms.com/submit",
+    "accessKey": "YOUR_ACCESS_KEY",
+    "captcha": false
+  }
+}

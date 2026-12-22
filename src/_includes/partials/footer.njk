@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      <strong>{{ club.name }}</strong><br>
+      {{ club.meetings.day }}s, {{ club.meetings.start }}–{{ club.meetings.end }}<br>
+      {{ club.meetings.venue }} ({{ club.meetings.room }}), {% for line in club.meetings.address %}{% if not loop.first %}{{ line }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}
+    </p>
+    <p>
+      <a href="mailto:{{ club.email }}">{{ club.email }}</a><br>
+      <a href="/privacy/">Privacy</a> · <a href="/blog/feed.xml">News feed</a>
+    </p>
+  </div>
+</footer>
